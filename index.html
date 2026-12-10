@@ -1,1 +1,1203 @@
-test
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>佘卓恩 Zhouen She｜斜槓行動派・全端開發與營運管理數位名片</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts (Inter 與 思源黑體 Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- 載入 Lucide Icons 圖示庫 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind 自訂黑金色彩與字體配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080A',
+              900: '#0C0E12',
+              800: '#14171F',
+              700: '#1E232F',
+            },
+            gold: {
+              300: '#F5E0A3',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B08D26',
+              700: '#856817',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 0 30px -5px rgba(212, 175, 55, 0.25)',
+            'gold-card': '0 20px 50px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(212, 175, 55, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全域深色背景與細微網格紋理 */
+    body {
+      background-color: #07080A;
+      color: #F3F4F6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* 玻璃擬態卡片質感 */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 26, 35, 0.78) 0%, rgba(12, 14, 18, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .glass-card-hover {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(229, 193, 88, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+
+    /* 奢華金屬流光文字效果 */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F5E0A3 0%, #D4AF37 50%, #B08D26 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 名片光澤掃過動畫 */
+    .card-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(245, 224, 163, 0.08) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerSweep 7s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    /* 列印專用樣式：一鍵列印或另存 PDF 時自動排版為乾淨商務履歷 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      nav, .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+      }
+      .text-gold-gradient {
+        -webkit-text-fill-color: #926c15 !important;
+        color: #926c15 !important;
+      }
+      .text-gray-300, .text-gray-400 {
+        color: #374151 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- ==================== 頂部懸浮毛玻璃導覽列 ==================== -->
+  <nav class="fixed top-0 inset-x-0 z-40 bg-obsidian-950/80 backdrop-blur-md border-b border-gold-500/15 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- 品牌縮寫 Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 p-[1px] shadow-gold-glow">
+          <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center font-extrabold text-sm tracking-wider text-gold-400 group-hover:text-gold-300 transition">
+            ZS
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-bold tracking-wide text-white">佘卓恩 <span class="text-gold-400 font-medium">Zhouen She</span></span>
+          <span class="text-[10px] text-gray-400 tracking-widest uppercase">Digital Profile</span>
+        </div>
+      </a>
+
+      <!-- 桌面端錨點選單 -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#about" class="hover:text-gold-400 transition">核心優勢</a>
+        <a href="#experience" class="hover:text-gold-400 transition">實戰經歷</a>
+        <a href="#skills" class="hover:text-gold-400 transition">技能矩陣</a>
+        <a href="#portfolio" class="hover:text-gold-400 transition flex items-center gap-1.5">
+          專案作品集
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30">可擴充</span>
+        </a>
+      </div>
+
+      <!-- 右側快速動作按鈕 -->
+      <div class="flex items-center gap-2">
+        <button onclick="downloadVCard()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-gold-500/20 transition active:scale-95">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>儲存聯絡人</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-20">
+
+    <!-- 1. 首屏個人數位名片區 (Hero Digital Card) -->
+    <section class="relative">
+      <div class="glass-card card-shimmer rounded-3xl p-6 sm:p-10 lg:p-12 shadow-gold-card">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- 左側：個人識別與大頭照/徽章區 -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center">
+            <div class="relative group">
+              <!-- 外圈黑金光環 -->
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-700 p-[2px] shadow-gold-glow rotate-2 group-hover:rotate-0 transition-transform duration-500">
+                <div class="w-full h-full rounded-[22px] bg-obsidian-900 overflow-hidden flex flex-col items-center justify-center relative">
+                  <!-- 專業幾何人像與品牌字標（可隨時替換為真實個人形象照 <img>） -->
+                  <img 
+                    src="https://placehold.co/400x400/14171F/E5C158?text=ZS" 
+                    alt="佘卓恩 Zhouen She" 
+                    class="w-full h-full object-cover opacity-90"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-3 text-[11px] font-semibold tracking-widest text-gold-300 uppercase">Zhouen She</span>
+                </div>
+              </div>
+              <!-- 狀態徽章：開放面試交流 -->
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-obsidian-950 border border-gold-500/40 flex items-center gap-2 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-medium text-gold-300">Open to Opportunities</span>
+              </div>
+            </div>
+
+            <!-- 快速社群與聯絡連結按鈕 -->
+            <div class="mt-8 flex flex-wrap justify-center gap-2.5 w-full no-print">
+              <a href="https://github.com/shejoane7" target="_blank" rel="noopener noreferrer" 
+                 class="flex-1 min-w-[110px] py-2.5 px-3 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 border border-white/10 hover:border-gold-500/40 text-xs font-medium text-gray-200 flex items-center justify-center gap-2 transition">
+                <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
+                <span>shejoane7</span>
+              </a>
+              <button onclick="copyToClipboard('shejoane7@example.com', 'Email 信箱')" 
+                 class="flex-1 min-w-[110px] py-2.5 px-3 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 border border-white/10 hover:border-gold-500/40 text-xs font-medium text-gray-200 flex items-center justify-center gap-2 transition">
+                <i data-lucide="mail" class="w-4 h-4 text-gold-400"></i>
+                <span>複製 Email</span>
+              </button>
+              <button onclick="openQrModal()" 
+                 class="w-full py-2.5 px-3 rounded-xl bg-obsidian-800/60 hover:bg-obsidian-700 border border-gold-500/25 text-xs font-medium text-gold-300 flex items-center justify-center gap-2 transition">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>顯示面試分享 QR Code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側：核心定位與個人品牌敘事 -->
+          <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span>斜槓行動派｜餐飲營運管理 × 金融理財規劃 × AI 全端開發學習者</span>
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+                佘卓恩 <span class="block sm:inline text-2xl sm:text-4xl font-bold text-gold-gradient sm:ml-2">Zhouen She</span>
+              </h1>
+              <p class="mt-2 text-sm sm:text-base text-gray-400 font-medium">
+                台北城市科技大學 休閒事業管理系 學士 ｜ 跨領域系統化執行者
+              </p>
+            </div>
+
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed bg-obsidian-950/50 p-4 sm:p-5 rounded-2xl border border-white/5">
+              具備跨領域實戰經驗，結合<strong class="text-gold-300 font-semibold">餐飲門市管理</strong>、<strong class="text-gold-300 font-semibold">金融保險規劃</strong>、<strong class="text-gold-300 font-semibold">團隊帶領</strong>與<strong class="text-gold-300 font-semibold">全端軟體開發技術</strong>。擁有極強的執行力、系統化 SOP 建立能力，並正積極將 AI 與全端技術應用於解決實際商業與營運痛點。
+            </p>
+
+            <!-- 關鍵亮點數據指標 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
+              <div class="p-3 sm:p-4 rounded-2xl bg-obsidian-900/80 border border-white/5 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-400">8+ 張</div>
+                <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">金融與運動專業證照</div>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-obsidian-900/80 border border-white/5 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-400">7+ 年</div>
+                <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">跨界營運與服務歷練</div>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-obsidian-900/80 border border-white/5 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-400">AI + Web</div>
+                <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">全端專案落地實作</div>
+              </div>
+            </div>
+
+            <!-- 名片底部操作按鈕列 -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 no-print">
+              <a href="#portfolio" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-gold-500/20 transition">
+                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                <span>瀏覽專案作品集</span>
+              </a>
+              <button onclick="shareProfile()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 text-gold-300 font-medium text-sm flex items-center gap-2 transition">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>一鍵分享名片連結</span>
+              </button>
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-obsidian-800/70 hover:bg-obsidian-700 border border-white/10 text-gray-300 font-medium text-sm flex items-center gap-2 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>列印 / 存為 PDF</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 核心優勢與專業證照 (Core Competencies & Certifications) -->
+    <section id="about" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Certifications & Languages</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">核心優勢與專業證照</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-400">高度自律與跨領域學習力，兼具風險控管思維與實戰執行力</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- 金融財務類證照 -->
+        <div class="md:col-span-6 glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">金融與財務規劃證照</h3>
+              <p class="text-xs text-gray-400">合規意識、資產配置與風險分析專業</p>
+            </div>
+          </div>
+          <ul class="space-y-2.5 pt-1">
+            <li class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-900/70 border border-gold-500/20">
+              <span class="text-sm font-semibold text-gold-300 flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-gold-400"></i>
+                RFC 國際財務規劃顧問
+              </span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-gold-500/20 text-gold-300">國際認證</span>
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-gray-300 px-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>人身保險業務員資格測驗合格</span>
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-gray-300 px-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>投資型保險商品業務員資格</span>
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-gray-300 px-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>外幣收付非投資型人身保險資格</span>
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-gray-300 px-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>金融市場常識與職業道德</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 運動安全證照 + 語言能力 -->
+        <div class="md:col-span-6 flex flex-col gap-6">
+          <!-- 運動與安全類 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">運動教學與水域安全證照</h3>
+                <p class="text-xs text-gray-400">高抗壓體能素質與危機應變專業</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl bg-obsidian-900/70 border border-white/5 text-center">
+                <div class="text-sm font-bold text-gold-300">乙級救生員</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">水域安全救援</div>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-900/70 border border-white/5 text-center">
+                <div class="text-sm font-bold text-gold-300">C 級游泳教練</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">專業教學指導</div>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-900/70 border border-white/5 text-center">
+                <div class="text-sm font-bold text-gold-300">C 級健身教練</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">體適能訓練規劃</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 語言能力 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 flex-1">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                <i data-lucide="languages" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">多語溝通能力</h3>
+                <p class="text-xs text-gray-400">跨文化客戶接待與技術文件閱讀</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+              <div class="p-2.5 rounded-xl bg-obsidian-900/70 border border-gold-500/20 text-center">
+                <div class="text-sm font-bold text-white">中文</div>
+                <div class="text-xs text-gold-400">母語精通</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-obsidian-900/70 border border-gold-500/20 text-center">
+                <div class="text-sm font-bold text-white">台語</div>
+                <div class="text-xs text-gold-400">中級流利</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-obsidian-900/70 border border-white/5 text-center">
+                <div class="text-sm font-bold text-white">英文</div>
+                <div class="text-xs text-gray-400">基礎溝通</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-obsidian-900/70 border border-white/5 text-center">
+                <div class="text-sm font-bold text-white">日文</div>
+                <div class="text-xs text-gray-400">基礎會話</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 實戰工作經歷時間軸 (Experience Timeline) -->
+    <section id="experience" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Career & Education</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">實戰工作經歷與學歷背景</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-400">從門市營運、金融徵信到團隊領導的完整歷練</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-gold-500/30 space-y-6">
+        
+        <!-- 經歷 1：來吧日式餐酒館 -->
+        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-400 ring-4 ring-obsidian-950 shadow-gold-glow"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">來吧日式餐酒館｜副店長 & 全職調酒師</h3>
+              <p class="text-xs sm:text-sm text-gold-400 font-medium mt-0.5">門市營運管理・標準化 SOP 建置・供應鏈系統化</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-300 border border-gold-500/40">現職</span>
+          </div>
+          <p class="text-sm text-gray-300 mt-3 leading-relaxed">
+            負責全店日常營運統籌與人力排班管理；主導建立標準化日常與定期清潔保養 SOP；導入跨供應商叫貨與庫存盤點表單系統化流程，有效降低耗損；同時負責吧台營運與創意調酒研發，提升顧客回訪體驗。
+          </p>
+        </div>
+
+        <!-- 經歷 2：蝦皮店到店 -->
+        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">蝦皮店到店｜兼職理貨與上貨人員</h3>
+              <p class="text-xs sm:text-sm text-gold-400 font-medium mt-0.5">早班物流理貨・貨架動線管理・合規作業執行</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-300 border border-gold-500/40">現職</span>
+          </div>
+          <p class="text-sm text-gray-300 mt-3 leading-relaxed">
+            高效執行早班包裹理貨、貨架精準上架與門市合規稽核作業，在緊湊時間內維持高準確率，展現極佳的自律性、時間管理與多工並行執行力。
+          </p>
+        </div>
+
+        <!-- 經歷 3：南山人壽 -->
+        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-600 ring-4 ring-obsidian-950"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">南山人壽｜保險業務員</h3>
+              <p class="text-xs sm:text-sm text-gray-400 font-medium mt-0.5">醫療風險評估・個人與家庭財務保障規劃</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-gray-300 border border-white/10">2026</span>
+          </div>
+          <p class="text-sm text-gray-300 mt-3 leading-relaxed">
+            專注於客戶醫療與風險缺口分析，結合財務規劃專業，為客戶量身建構完整的風險防護網與資產配置建議。
+          </p>
+        </div>
+
+        <!-- 經歷 4：跨界服務與金融歷練（整合卡片群） -->
+        <div class="relative glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gray-500 ring-4 ring-obsidian-950"></span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">跨界服務、金融徵信與團隊帶領歷練</h3>
+            <p class="text-xs text-gray-400 mt-0.5">累積深厚的溝通協調、風險控管與現場危機處理底蘊</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+            <div class="p-4 rounded-xl bg-obsidian-900/75 border border-white/5 hover:border-gold-500/30 transition">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-bold text-white text-sm">隱士餐酒館｜調酒師</h4>
+                <span class="text-xs text-gold-400 shrink-0">1 年</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">精品調酒製作、吧台節奏控管與高質感顧客體驗服務。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-obsidian-900/75 border border-white/5 hover:border-gold-500/30 transition">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-bold text-white text-sm">星展銀行｜信用卡審查專員</h4>
+                <span class="text-xs text-gold-400 shrink-0">1 年</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">執行申請案件徵信審核、信用資料比對與金融風險控管評估。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-obsidian-900/75 border border-white/5 hover:border-gold-500/30 transition">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-bold text-white text-sm">三商美邦人壽｜保險業務員</h4>
+                <span class="text-xs text-gold-400 shrink-0">1 年</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">壽險保單健診、客戶需求訪談與長期財務規劃諮詢。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-obsidian-900/75 border border-white/5 hover:border-gold-500/30 transition">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-bold text-white text-sm">鴻禧旅行社｜領隊與帶團幹部</h4>
+                <span class="text-xs text-gold-400 shrink-0">3 年</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">帶領 5 至 20 人團隊執行國內外旅遊行程，具備突發狀況危機處理與跨方溝通協調能力。</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-obsidian-900/75 border border-white/5 hover:border-gold-500/30 transition md:col-span-2">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-bold text-white text-sm">北藝大游泳館｜游泳教練 & 救生員</h4>
+                <span class="text-xs text-gold-400 shrink-0">2 年</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">分齡分級游泳課程教學與場館水域安全巡視維護。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 學歷背景 -->
+        <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-500/60 ring-4 ring-obsidian-950"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white">台北城市科技大學｜休閒事業管理系 學士</h3>
+                <p class="text-xs sm:text-sm text-gray-400">育達高職 觀光科畢業</p>
+              </div>
+            </div>
+            <span class="text-xs text-gold-400 font-medium">Education</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. 技術棧與技能矩陣 (Tech Stack & Skills) -->
+    <section id="skills" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Tech Stack & Domain Expertise</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">技術棧與跨領域技能矩陣</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-400">將商業現場洞察轉化為全端系統與 AI 自動化工具</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 左卡：全端與 AI 應用開發 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                <i data-lucide="code-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">全端與 AI 應用開發</h3>
+                <p class="text-xs text-gold-400">進修實戰中・聚焦商業流程自動化</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">前端與全端架構</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">HTML5 / CSS3</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">JavaScript (ES6+)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">Node.js</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">Express.js</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">AI 串接、資料庫與雲端部署</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-gold-500/15 border border-gold-500/40 text-xs font-semibold text-gold-300">LLM / Gemini API 串接</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">Supabase (PostgreSQL)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">Firebase Firestore</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">GitHub 版本控制</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/25 text-xs font-medium text-gray-200">Render 雲端部署</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右卡：營運與商業管理 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">營運與商業管理實戰</h3>
+                <p class="text-xs text-gold-400">門市標準化・供應鏈・財務與內容企劃</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-obsidian-900/80 border border-white/5">
+              <div class="text-sm font-bold text-gold-300 flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                門市 SOP 標準化
+              </div>
+              <p class="text-xs text-gray-400 mt-1">建立可複製的營運檢核、開店閉閉店與清潔排程制度。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian-900/80 border border-white/5">
+              <div class="text-sm font-bold text-gold-300 flex items-center gap-2">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+                供應鏈與庫存管理
+              </div>
+              <p class="text-xs text-gray-400 mt-1">多供應商叫貨整合、安全庫存控管與表單自動化追蹤。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian-900/80 border border-white/5">
+              <div class="text-sm font-bold text-gold-300 flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                團隊帶領與跨部門溝通
+              </div>
+              <p class="text-xs text-gray-400 mt-1">門市人力調度、帶團領導經驗與高壓情境應變協調。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian-900/80 border border-white/5">
+              <div class="text-sm font-bold text-gold-300 flex items-center gap-2">
+                <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                金融規劃 & 短影音企劃
+              </div>
+              <p class="text-xs text-gray-400 mt-1">商業風險評估、財務結構分析，以及品牌短影音腳本剪輯。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 專案與作品集展示區 (Projects & Portfolio - 預留擴充架構) -->
+    <section id="portfolio" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Projects & Portfolio</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">專案與作品集展示</h2>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">點擊專案卡片可檢視架構亮點；支援分類篩選與快速新增作品預覽</p>
+        </div>
+
+        <!-- 右側：新增作品集互動按鈕（方便面試現場或後續擴充測試） -->
+        <button onclick="openAddProjectModal()" class="no-print self-start md:self-auto px-4 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>+ 新增作品集 (預留擴充)</span>
+        </button>
+      </div>
+
+      <!-- 分類篩選器按鈕列 -->
+      <div id="portfolio-filters" class="flex flex-wrap gap-2 no-print">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-obsidian-950 transition">
+          全部專案
+        </button>
+        <button data-filter="ai-fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-800 text-gray-300 hover:text-gold-300 border border-white/10 transition">
+          AI 與全端開發
+        </button>
+        <button data-filter="ops-system" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-800 text-gray-300 hover:text-gold-300 border border-white/10 transition">
+          營運系統化
+        </button>
+        <button data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-800 text-gray-300 hover:text-gold-300 border border-white/10 transition">
+          創意企劃
+        </button>
+      </div>
+
+      <!-- 作品集卡片網格（由 JavaScript 動態渲染 portfolioData 陣列） -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- JS 將自動把專案卡片與預留佔位卡片渲染於此 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾與快速行動呼籲 (Footer) ==================== -->
+  <footer class="border-t border-gold-500/15 bg-obsidian-950/90 py-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="space-y-1.5">
+        <div class="text-lg font-bold text-white">感謝您的撥冗閱覽，期待與您進一步交流！</div>
+        <p class="text-xs sm:text-sm text-gray-400">
+          無論是全端專案開發、營運系統數位轉型，或跨領域商業合作，歡迎隨時與我聯繫。
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 no-print">
+        <a href="https://github.com/shejoane7" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs sm:text-sm text-gray-200 flex items-center gap-2 transition">
+          <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
+          <span>GitHub: shejoane7</span>
+        </a>
+        <button onclick="downloadVCard()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>下載電子名片 (.vcf)</span>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-500">
+      © 2026 佘卓恩 Zhouen She. All Rights Reserved. Built for Interview & Portfolio Showcase.
+    </div>
+  </footer>
+
+  <!-- ==================== Modal 1：專案詳情檢視彈窗 ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-gold-card animate-fadeIn max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="project-modal-content" class="space-y-5">
+        <!-- 由 JS 動態填入專案完整解析 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2：新增作品集預覽彈窗 (方便未來擴充測試) ==================== -->
+  <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-gold-card">
+      <button onclick="closeAddProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-bold text-white flex items-center gap-2">
+        <i data-lucide="folder-plus" class="w-5 h-5 text-gold-400"></i>
+        <span>快速新增作品集卡片</span>
+      </h3>
+      <p class="text-xs text-gray-400 mt-1">
+        即時新增至目前畫面預覽；若要永久保存，只需將專案物件貼入程式碼中的 <code class="text-gold-300">portfolioData</code> 陣列即可。
+      </p>
+
+      <form id="add-project-form" class="space-y-4 mt-5">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">專案名稱 *</label>
+          <input type="text" id="new-proj-title" required placeholder="例如：AI 智慧排班與薪資試算系統"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-500 outline-none text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">專案分類 *</label>
+            <select id="new-proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-500 outline-none text-sm text-white">
+              <option value="ai-fullstack">AI 與全端開發</option>
+              <option value="ops-system">營運系統化</option>
+              <option value="creative">創意企劃</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">使用技術 / 標籤 (逗號分隔)</label>
+            <input type="text" id="new-proj-tags" placeholder="Node.js, Gemini API, Tailwind"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-500 outline-none text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">專案簡介與解決痛點 *</label>
+          <textarea id="new-proj-summary" rows="3" required placeholder="簡述專案背景、技術架構與實際帶來的效益..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-500 outline-none text-sm text-white"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Demo 或 GitHub 連結 (選填)</label>
+          <input type="url" id="new-proj-link" placeholder="https://github.com/shejoane7/..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-500 outline-none text-sm text-white" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAddProjectModal()" class="px-4 py-2 rounded-xl bg-obsidian-800 text-gray-300 text-sm">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 font-bold text-sm">加入展示牆</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3：面試分享 QR Code 彈窗 ==================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center relative shadow-gold-card space-y-4">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-obsidian-800 text-gray-300 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-xs font-bold tracking-widest text-gold-400 uppercase">Scan to Connect</div>
+      <h3 class="text-lg font-bold text-white">佘卓恩｜數位履歷名片</h3>
+      <div class="p-4 bg-white rounded-2xl inline-block mx-auto shadow-lg">
+        <!-- 使用 QR Server API 動態產生當前網址的 QR Code，並提供 SVG 備援 -->
+        <img id="qr-image" src="" alt="個人名片 QR Code" class="w-44 h-44 object-contain" />
+      </div>
+      <p class="text-xs text-gray-400">請面試官使用手機相機掃描，即可立即瀏覽完整履歷與作品集</p>
+      <button onclick="shareProfile()" class="w-full py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm">
+        複製網頁連結
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量級通知提示框 (Toast) ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-obsidian-900 border border-gold-500/50 text-gold-300 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+    <span id="toast-message">操作成功</span>
+  </div>
+
+  <!-- ==================== 核心互動與作品集資料腳本 ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 【作品集資料中心 portfolioData】
+     * 未來您要新增作品集時，只需在此陣列中複製一個物件區塊並修改內容即可！
+     * 支援分類 (category)：
+     *   - 'ai-fullstack' : AI 與全端開發
+     *   - 'ops-system'   : 營運系統化
+     *   - 'creative'     : 創意企劃
+     * =========================================================================
+     */
+    const portfolioData = [
+      {
+        id: 'smart-invoice-cleaner',
+        title: 'Smart Invoice Cleaner（AI 智慧發票與收據記帳系統）',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI 與全端開發',
+        status: '全端實戰專案',
+        summary: '結合 Gemini AI 多模態視覺辨識與全端架構的智慧記帳 Web App，解決紙本收據與發票手動輸入繁瑣、分類混亂的痛點。',
+        highlights: [
+          '整合 Google Gemini API 進行收據 OCR 影像解析，自動提取品項、金額、日期與消費類別。',
+          '採用 Node.js + Express 建置 RESTful API 後端，並串接 Supabase (PostgreSQL) 進行雲端資料持久化。',
+          '具備自動去重與異常金額清洗邏輯，大幅提升個人與小型店務報帳效率。'
+        ],
+        techStack: ['Node.js', 'Express', 'Supabase', 'Gemini AI API', 'HTML/JS', 'Render'],
+        githubUrl: 'https://github.com/shejoane7',
+        demoUrl: '',
+        isPlaceholder: false
+      },
+      {
+        id: 'multi-tenant-reservation',
+        title: '多租戶餐廳訂位管理平台',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI 與全端開發',
+        status: '全端系統開發',
+        summary: '針對餐飲業尖峰時段訂位控管需求打造的多租戶預約平台，支援彈性桌型容量配置與即時時段開關控制。',
+        highlights: [
+          '支援 24 小時全時段動態排程，管理者可依現場狀況一鍵開啟或關閉特定訂位時段。',
+          '內建 2 人、4 人、6 人桌型容量精準控管演算法，有效防止超額訂位並提升翻桌率。',
+          '提供顧客端直覺預約與訂位狀態查詢介面，支援多店家租戶資料隔離。'
+        ],
+        techStack: ['Node.js', 'Express', 'Database', 'JavaScript', 'RWD UI'],
+        githubUrl: 'https://github.com/shejoane7',
+        demoUrl: '',
+        isPlaceholder: false
+      },
+      {
+        id: 'comebar-bistro-ops',
+        title: '餐酒館數位營運與供應鏈 SOP 系統 (comebar-bistro)',
+        category: 'ops-system',
+        categoryLabel: '營運系統化',
+        status: '落地應用中',
+        summary: '源自餐酒館副店長實戰經驗，將繁雜的開店閉閉店檢核、清潔排程與跨供應商叫貨流程轉化為數位化管理系統。',
+        highlights: [
+          '結合 Firebase Firestore 開發 comebar-bistro 專案，實現雲端即時同步店務檢核與庫存狀態。',
+          '建立標準化日常與定期清潔保養 SOP，降低新人培訓成本並維持穩定出餐與環境品質。',
+          '整合多供應商叫貨清單與安全庫存提醒，減少人為漏叫貨與食材酒水耗損。'
+        ],
+        techStack: ['Firebase Firestore', '營運 SOP 設計', '供應鏈庫存管理', 'Web App'],
+        githubUrl: 'https://github.com/shejoane7',
+        demoUrl: '',
+        isPlaceholder: false
+      },
+      {
+        id: 'placeholder-slot-01',
+        title: '【預留作品位 01】更多全端與 AI 專案持續更新中',
+        category: 'creative',
+        categoryLabel: '未來擴充預留位',
+        status: 'Coming Soon',
+        summary: '此區塊為未來作品集擴充預留位置。後續可隨時新增專案截圖、Live Demo 連結、系統架構圖與技術實作解析。',
+        highlights: [
+          '支援透過上方「+ 新增作品集」按鈕即時新增卡片展示。',
+          '亦可直接於程式碼 portfolioData 陣列中擴充永久作品資料。'
+        ],
+        techStack: ['AI Agent', 'Full-Stack', 'Short Video', 'Next Project'],
+        githubUrl: 'https://github.com/shejoane7',
+        demoUrl: '',
+        isPlaceholder: true
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // 渲染作品集卡片網格
+    function renderPortfolio(filter = 'all') {
+      const grid = document.getElementById('portfolio-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all' 
+        ? portfolioData 
+        : portfolioData.filter(item => item.category === filter || item.isPlaceholder);
+
+      grid.innerHTML = filtered.map(project => {
+        if (project.isPlaceholder) {
+          // 預留作品位：質感虛線框設計
+          return `
+            <div onclick="openAddProjectModal()" class="cursor-pointer rounded-2xl p-6 border-2 border-dashed border-gold-500/35 hover:border-gold-400 bg-obsidian-900/40 hover:bg-obsidian-900/70 transition-all flex flex-col justify-between min-h-[240px] group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/10 text-gold-400 border border-gold-500/25">
+                    ${project.categoryLabel}
+                  </span>
+                  <span class="text-xs text-gray-500 group-hover:text-gold-300 transition flex items-center gap-1">
+                    <i data-lucide="plus" class="w-4 h-4"></i> 點擊新增作品
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-200 group-hover:text-gold-300 transition">
+                  ${project.title}
+                </h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  ${project.summary}
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs text-gold-400/80">
+                <span>模組化架構・支援截圖 / Demo 連結擴充</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          `;
+        }
+
+        // 一般正式作品卡片
+        return `
+          <div onclick="openProjectModal('${project.id}')" class="cursor-pointer glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between min-h-[240px] group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                  ${project.categoryLabel}
+                </span>
+                <span class="text-xs font-medium text-emerald-400 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  ${project.status}
+                </span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-gold-300 transition">
+                ${project.title}
+              </h3>
+
+              <p class="text-sm text-gray-300 leading-relaxed line-clamp-3">
+                ${project.summary}
+              </p>
+            </div>
+
+            <div class="pt-5 mt-4 border-t border-white/10 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.techStack.map(tag => `
+                  <span class="px-2.5 py-0.5 rounded-md bg-obsidian-950/80 border border-white/10 text-[11px] text-gray-300">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex items-center justify-between text-xs font-semibold text-gold-400">
+                <span>點擊查看架構亮點與技術解析</span>
+                <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  詳情 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 重新初始化新渲染出的 Lucide 圖示
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // 篩選器點擊事件
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-gold-500', 'text-obsidian-950', 'font-semibold');
+          b.classList.add('bg-obsidian-800', 'text-gray-300', 'font-medium');
+        });
+        btn.classList.remove('bg-obsidian-800', 'text-gray-300', 'font-medium');
+        btn.classList.add('bg-gold-500', 'text-obsidian-950', 'font-semibold');
+
+        currentFilter = btn.getAttribute('data-filter');
+        renderPortfolio(currentFilter);
+      });
+    });
+
+    // 開啟專案詳情 Modal
+    function openProjectModal(projectId) {
+      const project = portfolioData.find(p => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('project-modal-content');
+
+      content.innerHTML = `
+        <div class="space-y-2 pr-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/30">
+            ${project.categoryLabel}・${project.status}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">${project.title}</h3>
+        </div>
+
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed bg-obsidian-950/60 p-4 rounded-2xl border border-white/5">
+          ${project.summary}
+        </p>
+
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-bold text-gold-300 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            核心架構與解決痛點亮點
+          </h4>
+          <ul class="space-y-2">
+            ${project.highlights.map(item => `
+              <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-gold-300">使用技術與工具標籤</h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.techStack.map(tag => `
+              <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-gold-500/30 text-xs font-medium text-gold-200">
+                ${tag}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+          ${project.githubUrl ? `
+            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-sm font-medium text-white flex items-center gap-2 transition">
+              <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
+              <span>前往 GitHub 檢視原始碼</span>
+            </a>
+          ` : ''}
+          ${project.demoUrl ? `
+            <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-950 text-sm font-bold flex items-center gap-2 transition">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>開啟線上 Demo</span>
+            </a>
+          ` : ''}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 新增作品集 Modal 控制
+    function openAddProjectModal() {
+      const modal = document.getElementById('add-project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddProjectModal() {
+      const modal = document.getElementById('add-project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('add-project-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-proj-title').value.trim();
+      const category = document.getElementById('new-proj-category').value;
+      const tagsRaw = document.getElementById('new-proj-tags').value.trim();
+      const summary = document.getElementById('new-proj-summary').value.trim();
+      const link = document.getElementById('new-proj-link').value.trim();
+
+      const categoryMap = {
+        'ai-fullstack': 'AI 與全端開發',
+        'ops-system': '營運系統化',
+        'creative': '創意企劃'
+      };
+
+      const techStack = tagsRaw 
+        ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) 
+        : ['Project Showcase'];
+
+      // 插入至預留佔位卡片之前
+      const newProject = {
+        id: 'custom-' + Date.now(),
+        title,
+        category,
+        categoryLabel: categoryMap[category] || '專案作品',
+        status: '新增展示作品',
+        summary,
+        highlights: [
+          '透過作品集擴充模組即時建立之專案展示項目。',
+          '具備完整響應式檢視與技術標籤分類支援。'
+        ],
+        techStack,
+        githubUrl: link || 'https://github.com/shejoane7',
+        demoUrl: link || '',
+        isPlaceholder: false
+      };
+
+      const placeholderIndex = portfolioData.findIndex(p => p.isPlaceholder);
+      if (placeholderIndex !== -1) {
+        portfolioData.splice(placeholderIndex, 0, newProject);
+      } else {
+        portfolioData.push(newProject);
+      }
+
+      renderPortfolio(currentFilter);
+      closeAddProjectModal();
+      this.reset();
+      showToast('已成功新增作品集卡片至展示牆！');
+    });
+
+    // QR Code 彈窗控制
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      const qrImg = document.getElementById('qr-image');
+      const currentUrl = encodeURIComponent(window.location.href);
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${currentUrl}&color=0C0E12&bgcolor=FFFFFF`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 一鍵下載 vCard (.vcf) 聯絡人名片檔
+    function downloadVCard() {
+      const vcardContent = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:She;Zhouen;;;',
+        'FN:佘卓恩 Zhouen She',
+        'TITLE:斜槓行動派｜餐飲營運管理 × 金融理財規劃 × AI 全端開發學習者',
+        'URL:https://github.com/shejoane7',
+        'EMAIL;TYPE=INTERNET:shejoane7@example.com',
+        'NOTE:RFC國際財務規劃顧問｜來吧日式餐酒館副店長｜全端與AI應用開發實戰',
+        'END:VCARD'
+      ].join('\n');
+
+      const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Zhouen_She_佘卓恩_數位名片.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載「佘卓恩」聯絡人名片 (.vcf)');
+    }
+
+    // 一鍵複製文字（相容 iframe 環境）
+    function copyToClipboard(text, label = '內容') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製 ${label}：${text}`);
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 一鍵分享名片網址
+    function shareProfile() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: '佘卓恩 Zhouen She｜個人數位履歷名片',
+          text: '斜槓行動派｜餐飲營運管理 × 金融理財規劃 × AI 全端開發學習者',
+          url: url
+        }).catch(() => {});
+      } else {
+        copyToClipboard(url, '名片網址');
+      }
+    }
+
+    // 顯示 Toast 提示訊息
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 3000);
+    }
+
+    // 點擊 Modal 背景關閉
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+      if (e.target.id === 'add-project-modal') closeAddProjectModal();
+      if (e.target.id === 'qr-modal') closeQrModal();
+    });
+
+    // 頁面載入後初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio('all');
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
