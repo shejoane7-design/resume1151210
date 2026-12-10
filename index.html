@@ -110,14 +110,70 @@
       100% { left: 140%; }
     }
 
-    /* 列印專用樣式：一鍵列印或另存 PDF 時自動排版為乾淨商務履歷 */
+    /* ==================== 滾動漸進顯示動畫系統 (Scroll Reveal) ==================== */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(42px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 子卡片錯落進場 (Staggered Reveal) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal-section.is-visible .reveal-item,
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 首屏下滑提示呼吸動畫 */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .animate-float-down {
+      animation: floatDown 2.2s infinite ease-in-out;
+    }
+
+    /* 右側章節指示器作用中狀態 */
+    .chapter-dot.active .dot-circle {
+      background-color: #E5C158;
+      transform: scale(1.35);
+      box-shadow: 0 0 12px rgba(229, 193, 88, 0.85);
+    }
+    .chapter-dot.active .dot-label {
+      color: #F5E0A3;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* 列印專用樣式：一鍵列印或另存 PDF 時自動展開所有區塊並排版為乾淨商務履歷 */
     @media print {
       body {
         background: #ffffff !important;
         color: #111827 !important;
       }
-      nav, .no-print {
+      nav, aside, #scroll-progress-bar, .no-print {
         display: none !important;
+      }
+      .reveal-section, .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      section {
+        min-height: auto !important;
       }
       .glass-card {
         background: #ffffff !important;
@@ -137,11 +193,16 @@
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
 
+  <!-- ==================== 頂部黑金閱讀進度條 ==================== -->
+  <div class="fixed top-0 inset-x-0 h-[3px] z-50 bg-obsidian-950/60 no-print">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 shadow-[0_0_10px_rgba(229,193,88,0.8)] transition-[width] duration-100 ease-out"></div>
+  </div>
+
   <!-- ==================== 頂部懸浮毛玻璃導覽列 ==================== -->
-  <nav class="fixed top-0 inset-x-0 z-40 bg-obsidian-950/80 backdrop-blur-md border-b border-gold-500/15 no-print">
+  <nav class="fixed top-[3px] inset-x-0 z-40 bg-obsidian-950/80 backdrop-blur-md border-b border-gold-500/15 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <!-- 品牌縮寫 Logo -->
-      <a href="#top" class="flex items-center gap-2.5 group">
+      <a href="#chapter-01" class="flex items-center gap-2.5 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 p-[1px] shadow-gold-glow">
           <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center font-extrabold text-sm tracking-wider text-gold-400 group-hover:text-gold-300 transition">
             ZS
@@ -149,19 +210,20 @@
         </div>
         <div class="flex flex-col">
           <span class="text-sm font-bold tracking-wide text-white">佘卓恩 <span class="text-gold-400 font-medium">Zhouen She</span></span>
-          <span class="text-[10px] text-gray-400 tracking-widest uppercase">Digital Profile</span>
+          <span id="nav-current-chapter" class="text-[10px] text-gold-300/80 tracking-widest uppercase">01 / 數位名片總覽</span>
         </div>
       </a>
 
       <!-- 桌面端錨點選單 -->
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
-        <a href="#about" class="hover:text-gold-400 transition">核心優勢</a>
-        <a href="#experience" class="hover:text-gold-400 transition">實戰經歷</a>
-        <a href="#skills" class="hover:text-gold-400 transition">技能矩陣</a>
-        <a href="#portfolio" class="hover:text-gold-400 transition flex items-center gap-1.5">
-          專案作品集
-          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30">可擴充</span>
+        <a href="#chapter-02" class="hover:text-gold-400 transition">核心與證照</a>
+        <a href="#chapter-03" class="hover:text-gold-400 transition">跨領域經歷</a>
+        <a href="#chapter-04" class="hover:text-gold-400 transition">雙軌技能樹</a>
+        <a href="#chapter-05" class="hover:text-gold-400 transition flex items-center gap-1.5">
+          作品集展間
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30">互動</span>
         </a>
+        <a href="#chapter-06" class="hover:text-gold-400 transition">面試聯絡</a>
       </div>
 
       <!-- 右側快速動作按鈕 -->
@@ -174,11 +236,64 @@
     </div>
   </nav>
 
-  <!-- ==================== 主內容容器 ==================== -->
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-20">
+  <!-- ==================== 右側懸浮章節導覽點 (桌面端) ==================== -->
+  <aside aria-label="章節快速導覽" class="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col gap-4 no-print">
+    <a href="#chapter-01" data-chapter="chapter-01" data-title="01 / 數位名片總覽" class="chapter-dot active group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        01 名片總覽
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+    <a href="#chapter-02" data-chapter="chapter-02" data-title="02 / 核心定位與證照" class="chapter-dot group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        02 核心與證照
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+    <a href="#chapter-03" data-chapter="chapter-03" data-title="03 / 跨領域經歷" class="chapter-dot group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        03 跨領域經歷
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+    <a href="#chapter-04" data-chapter="chapter-04" data-title="04 / 雙軌技能樹" class="chapter-dot group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        04 雙軌技能樹
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+    <a href="#chapter-05" data-chapter="chapter-05" data-title="05 / 作品集展間" class="chapter-dot group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        05 作品集展間
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+    <a href="#chapter-06" data-chapter="chapter-06" data-title="06 / 面試聯絡" class="chapter-dot group flex items-center justify-end gap-3">
+      <span class="dot-label text-xs font-medium text-gray-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-obsidian-900/90 px-2.5 py-1 rounded-lg border border-gold-500/25">
+        06 面試聯絡
+      </span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-gray-600 group-hover:bg-gold-400 transition-all duration-300"></span>
+    </a>
+  </aside>
 
-    <!-- 1. 首屏個人數位名片區 (Hero Digital Card) -->
-    <section class="relative">
+  <!-- ==================== 底部行動端章節進度膠囊 (手機 / 平板端) ==================== -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 xl:hidden no-print">
+    <div class="px-3.5 py-2 rounded-full bg-obsidian-950/90 backdrop-blur-md border border-gold-500/30 shadow-2xl flex items-center gap-2.5">
+      <a href="#chapter-01" data-chapter="chapter-01" class="mobile-dot w-2 h-2 rounded-full bg-gold-400 transition-all"></a>
+      <a href="#chapter-02" data-chapter="chapter-02" class="mobile-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></a>
+      <a href="#chapter-03" data-chapter="chapter-03" class="mobile-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></a>
+      <a href="#chapter-04" data-chapter="chapter-04" class="mobile-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></a>
+      <a href="#chapter-05" data-chapter="chapter-05" class="mobile-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></a>
+      <a href="#chapter-06" data-chapter="chapter-06" class="mobile-dot w-2 h-2 rounded-full bg-gray-600 transition-all"></a>
+      <span id="mobile-chapter-text" class="text-[11px] font-semibold text-gold-300 pl-1 border-l border-white/10">01 名片總覽</span>
+    </div>
+  </div>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-28 space-y-28 sm:space-y-36">
+
+    <!-- 01. 首屏滿版個人數位名片區 (Full-Viewport Hero Digital Card) -->
+    <section id="chapter-01" data-chapter-section="chapter-01" data-chapter-label="01 / 數位名片總覽" data-mobile-label="01 名片總覽" class="min-h-screen pt-20 pb-10 flex flex-col justify-center relative">
       <div class="glass-card card-shimmer rounded-3xl p-6 sm:p-10 lg:p-12 shadow-gold-card">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
@@ -230,7 +345,7 @@
           <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
-              <span>斜槓行動派｜餐飲營運管理 × 金融理財規劃 × AI 全端開發學習者</span>
+              <span>斜槓行動派｜跨領域營運管理者 × 金融理財顧問 × AI 全端開發者</span>
             </div>
 
             <div>
@@ -238,12 +353,12 @@
                 佘卓恩 <span class="block sm:inline text-2xl sm:text-4xl font-bold text-gold-gradient sm:ml-2">Zhouen She</span>
               </h1>
               <p class="mt-2 text-sm sm:text-base text-gray-400 font-medium">
-                台北城市科技大學 休閒事業管理系 學士 ｜ 跨領域系統化執行者
+                台北城市科技大學 休閒事業管理系 學士 ｜ 系統化執行與商業賦能實踐者
               </p>
             </div>
 
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed bg-obsidian-950/50 p-4 sm:p-5 rounded-2xl border border-white/5">
-              具備跨領域實戰經驗，結合<strong class="text-gold-300 font-semibold">餐飲門市管理</strong>、<strong class="text-gold-300 font-semibold">金融保險規劃</strong>、<strong class="text-gold-300 font-semibold">團隊帶領</strong>與<strong class="text-gold-300 font-semibold">全端軟體開發技術</strong>。擁有極強的執行力、系統化 SOP 建立能力，並正積極將 AI 與全端技術應用於解決實際商業與營運痛點。
+              具備跨領域實戰經驗，結合<strong class="text-gold-300 font-semibold">餐飲門市管理</strong>、<strong class="text-gold-300 font-semibold">金融保險規劃</strong>、<strong class="text-gold-300 font-semibold">團隊帶領</strong>與<strong class="text-gold-300 font-semibold">全端軟體開發技術</strong>。擁有極強的執行力、系統化 SOP 建立能力，並將 AI 與全端技術落地應用於解決實際商業與營運痛點。
             </p>
 
             <!-- 關鍵亮點數據指標 -->
@@ -264,9 +379,9 @@
 
             <!-- 名片底部操作按鈕列 -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 no-print">
-              <a href="#portfolio" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-gold-500/20 transition">
-                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-                <span>瀏覽專案作品集</span>
+              <a href="#chapter-02" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-gold-500/20 transition">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>開始滾動探索履歷</span>
               </a>
               <button onclick="shareProfile()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 text-gold-300 font-medium text-sm flex items-center gap-2 transition">
                 <i data-lucide="share-2" class="w-4 h-4"></i>
@@ -281,13 +396,19 @@
 
         </div>
       </div>
+
+      <!-- 向下滑動導引提示 (引導面試官往下滾動解鎖各章節) -->
+      <a href="#chapter-02" class="mt-8 mx-auto flex flex-col items-center gap-1.5 text-xs text-gray-400 hover:text-gold-300 transition animate-float-down no-print">
+        <span class="tracking-widest uppercase text-[11px] text-gold-400/90 font-medium">向下滑動逐步探索完整履歷</span>
+        <i data-lucide="chevrons-down" class="w-5 h-5 text-gold-400"></i>
+      </a>
     </section>
 
-    <!-- 2. 核心優勢與專業證照 (Core Competencies & Certifications) -->
-    <section id="about" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- 02. 核心優勢與專業證照 (滾動漸進顯示) -->
+    <section id="chapter-02" data-chapter-section="chapter-02" data-chapter-label="02 / 核心定位與證照" data-mobile-label="02 核心與證照" class="reveal-section space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold-500/15 pb-4">
         <div>
-          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Certifications & Languages</span>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Chapter 02 · Certifications & Languages</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">核心優勢與專業證照</h2>
         </div>
         <p class="text-xs sm:text-sm text-gray-400">高度自律與跨領域學習力，兼具風險控管思維與實戰執行力</p>
@@ -295,7 +416,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
         <!-- 金融財務類證照 -->
-        <div class="md:col-span-6 glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+        <div style="--stagger-delay: 100ms;" class="reveal-item md:col-span-6 glass-card glass-card-hover rounded-2xl p-6 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
               <i data-lucide="landmark" class="w-5 h-5"></i>
@@ -335,7 +456,7 @@
         <!-- 運動安全證照 + 語言能力 -->
         <div class="md:col-span-6 flex flex-col gap-6">
           <!-- 運動與安全類 -->
-          <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div style="--stagger-delay: 220ms;" class="reveal-item glass-card glass-card-hover rounded-2xl p-6 space-y-4">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
                 <i data-lucide="shield-check" class="w-5 h-5"></i>
@@ -362,7 +483,7 @@
           </div>
 
           <!-- 語言能力 -->
-          <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 flex-1">
+          <div style="--stagger-delay: 340ms;" class="reveal-item glass-card glass-card-hover rounded-2xl p-6 space-y-4 flex-1">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
                 <i data-lucide="languages" class="w-5 h-5"></i>
@@ -395,11 +516,11 @@
       </div>
     </section>
 
-    <!-- 3. 實戰工作經歷時間軸 (Experience Timeline) -->
-    <section id="experience" class="space-y-8 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- 03. 實戰工作經歷時間軸 (滾動逐張浮現) -->
+    <section id="chapter-03" data-chapter-section="chapter-03" data-chapter-label="03 / 跨領域經歷" data-mobile-label="03 跨領域經歷" class="reveal-section space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold-500/15 pb-4">
         <div>
-          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Career & Education</span>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Chapter 03 · Career & Education</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">實戰工作經歷與學歷背景</h2>
         </div>
         <p class="text-xs sm:text-sm text-gray-400">從門市營運、金融徵信到團隊領導的完整歷練</p>
@@ -408,7 +529,7 @@
       <div class="relative pl-6 sm:pl-8 border-l-2 border-gold-500/30 space-y-6">
         
         <!-- 經歷 1：來吧日式餐酒館 -->
-        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+        <div style="--stagger-delay: 80ms;" class="reveal-item relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
           <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-400 ring-4 ring-obsidian-950 shadow-gold-glow"></span>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -423,11 +544,11 @@
         </div>
 
         <!-- 經歷 2：蝦皮店到店 -->
-        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+        <div style="--stagger-delay: 160ms;" class="reveal-item relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
           <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold text-white">蝦皮店到店｜兼職理貨與上貨人員</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-white">蝦皮店到店｜兼職倉儲理貨與上貨人員</h3>
               <p class="text-xs sm:text-sm text-gold-400 font-medium mt-0.5">早班物流理貨・貨架動線管理・合規作業執行</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-300 border border-gold-500/40">現職</span>
@@ -438,22 +559,22 @@
         </div>
 
         <!-- 經歷 3：南山人壽 -->
-        <div class="relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
+        <div style="--stagger-delay: 240ms;" class="reveal-item relative glass-card glass-card-hover rounded-2xl p-5 sm:p-6">
           <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-600 ring-4 ring-obsidian-950"></span>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold text-white">南山人壽｜保險業務員</h3>
-              <p class="text-xs sm:text-sm text-gray-400 font-medium mt-0.5">醫療風險評估・個人與家庭財務保障規劃</p>
+              <h3 class="text-lg sm:text-xl font-bold text-white">南山人壽｜前保險業務員（個人品牌：保險反骨仔）</h3>
+              <p class="text-xs sm:text-sm text-gray-400 font-medium mt-0.5">醫療風險評估・個人與家庭財務保障規劃・白話保險知識企劃</p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-gray-300 border border-white/10">2026</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-gray-300 border border-white/10">歷練</span>
           </div>
           <p class="text-sm text-gray-300 mt-3 leading-relaxed">
-            專注於客戶醫療與風險缺口分析，結合財務規劃專業，為客戶量身建構完整的風險防護網與資產配置建議。
+            專注於客戶醫療與風險缺口分析，結合財務規劃專業與「保險反骨仔」自媒體企劃思維，用透明、無話術的方式為客戶建構完整的風險防護網與資產配置建議。
           </p>
         </div>
 
         <!-- 經歷 4：跨界服務與金融歷練（整合卡片群） -->
-        <div class="relative glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div style="--stagger-delay: 320ms;" class="reveal-item relative glass-card rounded-2xl p-5 sm:p-6 space-y-4">
           <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gray-500 ring-4 ring-obsidian-950"></span>
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-white">跨界服務、金融徵信與團隊帶領歷練</h3>
@@ -504,7 +625,7 @@
         </div>
 
         <!-- 學歷背景 -->
-        <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+        <div style="--stagger-delay: 400ms;" class="reveal-item relative glass-card rounded-2xl p-5 sm:p-6">
           <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-gold-500/60 ring-4 ring-obsidian-950"></span>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
@@ -523,19 +644,19 @@
       </div>
     </section>
 
-    <!-- 4. 技術棧與技能矩陣 (Tech Stack & Skills) -->
-    <section id="skills" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- 04. 雙軌技術棧與技能矩陣 (滾動漸進顯示) -->
+    <section id="chapter-04" data-chapter-section="chapter-04" data-chapter-label="04 / 雙軌技能樹" data-mobile-label="04 雙軌技能樹" class="reveal-section space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold-500/15 pb-4">
         <div>
-          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Tech Stack & Domain Expertise</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">技術棧與跨領域技能矩陣</h2>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Chapter 04 · Dual-Track Tech & Ops Matrix</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">雙軌核心能力與技術棧矩陣</h2>
         </div>
         <p class="text-xs sm:text-sm text-gray-400">將商業現場洞察轉化為全端系統與 AI 自動化工具</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- 左卡：全端與 AI 應用開發 -->
-        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
+        <div style="--stagger-delay: 100ms;" class="reveal-item glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/40 flex items-center justify-center text-gold-400">
@@ -543,7 +664,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold text-white">全端與 AI 應用開發</h3>
-                <p class="text-xs text-gold-400">進修實戰中・聚焦商業流程自動化</p>
+                <p class="text-xs text-gold-400">實戰開發中・聚焦商業流程自動化</p>
               </div>
             </div>
           </div>
@@ -573,7 +694,7 @@
         </div>
 
         <!-- 右卡：營運與商業管理 -->
-        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
+        <div style="--stagger-delay: 240ms;" class="reveal-item glass-card glass-card-hover rounded-2xl p-6 sm:p-7 space-y-5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/40 flex items-center justify-center text-gold-400">
@@ -613,19 +734,19 @@
                 <i data-lucide="clapperboard" class="w-4 h-4"></i>
                 金融規劃 & 短影音企劃
               </div>
-              <p class="text-xs text-gray-400 mt-1">商業風險評估、財務結構分析，以及品牌短影音腳本剪輯。</p>
+              <p class="text-xs text-gray-400 mt-1">高資產與醫療風險評估、財務分析，以及短影音腳本剪輯。</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 專案與作品集展示區 (Projects & Portfolio - 預留擴充架構) -->
-    <section id="portfolio" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <!-- 05. 專案與作品集展間 (滾動漸進顯示 + 分類篩選 + 預留擴充架構) -->
+    <section id="chapter-05" data-chapter-section="chapter-05" data-chapter-label="05 / 作品集展間" data-mobile-label="05 作品集展間" class="reveal-section space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold-500/15 pb-4">
         <div>
-          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Projects & Portfolio</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">專案與作品集展示</h2>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Chapter 05 · Interactive Portfolio Gallery</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">專案與作品集展間</h2>
           <p class="text-xs sm:text-sm text-gray-400 mt-1">點擊專案卡片可檢視架構亮點；支援分類篩選與快速新增作品預覽</p>
         </div>
 
@@ -648,7 +769,7 @@
           營運系統化
         </button>
         <button data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-800 text-gray-300 hover:text-gold-300 border border-white/10 transition">
-          創意企劃
+          互動遊戲與創意企劃
         </button>
       </div>
 
@@ -658,31 +779,41 @@
       </div>
     </section>
 
+    <!-- 06. 面試交流與快速聯絡行動區 (滾動漸進顯示) -->
+    <section id="chapter-06" data-chapter-section="chapter-06" data-chapter-label="06 / 面試聯絡" data-mobile-label="06 面試聯絡" class="reveal-section scroll-mt-24">
+      <div class="glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6 border border-gold-500/30 shadow-gold-card">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-bold tracking-wider uppercase">
+          Chapter 06 · Let's Connect
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+          感謝您的撥冗閱覽，期待與您進一步交流！
+        </h2>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-gray-300 leading-relaxed">
+          無論是<span class="text-gold-300 font-semibold">全端 / AI 應用開發</span>、<span class="text-gold-300 font-semibold">營運流程數位轉型</span>，或是跨領域商業專案合作，歡迎直接儲存我的電子名片或掃描 QR Code 保持聯繫。
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2 no-print">
+          <button onclick="downloadVCard()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-gold-500/25 transition active:scale-95">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>一鍵儲存聯絡人 (.vcf)</span>
+          </button>
+          <button onclick="openQrModal()" class="px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/35 text-gold-300 font-semibold text-sm flex items-center gap-2 transition">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>開啟面試掃描 QR Code</span>
+          </button>
+          <a href="https://github.com/shejoane7" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-obsidian-800/80 hover:bg-obsidian-700 border border-white/10 text-gray-200 font-medium text-sm flex items-center gap-2 transition">
+            <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
+            <span>前往 GitHub 主頁</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ==================== 頁尾與快速行動呼籲 (Footer) ==================== -->
-  <footer class="border-t border-gold-500/15 bg-obsidian-950/90 py-12 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-      <div class="space-y-1.5">
-        <div class="text-lg font-bold text-white">感謝您的撥冗閱覽，期待與您進一步交流！</div>
-        <p class="text-xs sm:text-sm text-gray-400">
-          無論是全端專案開發、營運系統數位轉型，或跨領域商業合作，歡迎隨時與我聯繫。
-        </p>
-      </div>
-      <div class="flex flex-wrap justify-center gap-3 no-print">
-        <a href="https://github.com/shejoane7" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs sm:text-sm text-gray-200 flex items-center gap-2 transition">
-          <i data-lucide="github" class="w-4 h-4 text-gold-400"></i>
-          <span>GitHub: shejoane7</span>
-        </a>
-        <button onclick="downloadVCard()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>下載電子名片 (.vcf)</span>
-        </button>
-      </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-500">
-      © 2026 佘卓恩 Zhouen She. All Rights Reserved. Built for Interview & Portfolio Showcase.
-    </div>
+  <!-- ==================== 頁尾版權列 (Footer) ==================== -->
+  <footer class="border-t border-gold-500/15 bg-obsidian-950/90 py-8 px-4 sm:px-6 text-center text-xs text-gray-500">
+    © 2026 佘卓恩 Zhouen She. All Rights Reserved. Built for Interview & Portfolio Showcase.
   </footer>
 
   <!-- ==================== Modal 1：專案詳情檢視彈窗 ==================== -->
@@ -789,35 +920,51 @@
      */
     const portfolioData = [
       {
-        id: 'smart-invoice-cleaner',
-        title: 'Smart Invoice Cleaner（AI 智慧發票與收據記帳系統）',
+        id: 'invoice-qr-tracker',
+        title: '發票載具與個人記帳系統 (Invoice QR Scanner & Expense Tracker)',
         category: 'ai-fullstack',
         categoryLabel: 'AI 與全端開發',
-        status: '全端實戰專案',
-        summary: '結合 Gemini AI 多模態視覺辨識與全端架構的智慧記帳 Web App，解決紙本收據與發票手動輸入繁瑣、分類混亂的痛點。',
+        status: 'MVP 開發中 · Built with Claude',
+        summary: '針對日常消費單據與個人收支管理打造的行動端應用。透過雙 QR 碼即時解析紙本電子發票資訊、自動歸類消費品項，並內建重複記帳防呆與視覺化支出分布分析。',
         highlights: [
-          '整合 Google Gemini API 進行收據 OCR 影像解析，自動提取品項、金額、日期與消費類別。',
-          '採用 Node.js + Express 建置 RESTful API 後端，並串接 Supabase (PostgreSQL) 進行雲端資料持久化。',
-          '具備自動去重與異常金額清洗邏輯，大幅提升個人與小型店務報帳效率。'
+          '雙 QR 碼即時解譯與自動分類：支援掃描台灣電子發票左右雙 QR 碼，自動萃取出發票號碼、開立日期、總金額、賣方統編與消費明細（如自動識別中油「95+無鉛」並歸類至交通支出）。',
+          '實務級防呆與預期管理：內建重複發票偵測阻擋機制（「這張發票已經記過了，不會重複記帳」），並在載具頁明確提示目前採掃描匯入模式，同時保留手動記帳修改／刪除備援路徑。',
+          '視覺化收支分布與兌獎查詢：提供單月與累計檢視、圓環圖支出占比分析（拆解發票匯入與手動記帳來源），以及按期別切換的統一發票對獎號碼查詢介面。'
         ],
-        techStack: ['Node.js', 'Express', 'Supabase', 'Gemini AI API', 'HTML/JS', 'Render'],
+        roadmap: {
+          done: '載具管理與帳號登入介面、統一發票期別對獎頁、圓環圖支出統計總覽、雙 QR 碼自動解譯與重複防呆機制。',
+          next: '雲端資料庫永久儲存同步、多期別消費趨勢報表匯出。'
+        },
+        techStack: ['Built with Claude', '雙 QR 碼解析', '收支圓環圖分析', '重複發票防呆', 'Mobile UI'],
         githubUrl: 'https://github.com/shejoane7',
         demoUrl: '',
         isPlaceholder: false
       },
       {
-        id: 'multi-tenant-reservation',
-        title: '多租戶餐廳訂位管理平台',
+        id: 'lumiere-beauty-saas',
+        title: 'Lumière 美容美體預約 SaaS 平台 (Beauty Booking System)',
+        subtitle: '多店家預約架構 × 動態排班引擎 × 異常自癒設計',
         category: 'ai-fullstack',
         categoryLabel: 'AI 與全端開發',
-        status: '全端系統開發',
-        summary: '針對餐飲業尖峰時段訂位控管需求打造的多租戶預約平台，支援彈性桌型容量配置與即時時段開關控制。',
+        status: 'MVP 原型開發中 · Built with ChatGPT',
+        summary: '從服務業實際營運痛點出發規劃的多租戶預約管理 SaaS 平台（Lumière Beauty Spa）。設計涵蓋消費者前台、店家管理後台與平台管理後台三大角色與 12 張核心資料表關聯，目前已完成消費者五步驟預約流程與初版動態排班計算引擎。',
         highlights: [
-          '支援 24 小時全時段動態排程，管理者可依現場狀況一鍵開啟或關閉特定訂位時段。',
-          '內建 2 人、4 人、6 人桌型容量精準控管演算法，有效防止超額訂位並提升翻桌率。',
-          '提供顧客端直覺預約與訂位狀態查詢介面，支援多店家租戶資料隔離。'
+          '三大角色與多租戶架構：規劃消費者前台、店家後台與平台管理後台，定義 TENANTS、STAFF、BOOKINGS、BOOKING_LOCKS 等 12 張核心資料表與 1:N 關聯。',
+          '五階段預約與動態排班引擎：依店家營業時間、美容師週班表、個別休假、服務時長與緩衝時間動態計算可預約時段，支援指定或不指定美容師。',
+          '五大異常自癒與防呆設計：針對時段衝突、美容師臨時請假、付款失敗逾時釋放、通知佇列補發與格式驗證建立完整防撞與個資隔離規劃。'
         ],
-        techStack: ['Node.js', 'Express', 'Database', 'JavaScript', 'RWD UI'],
+        roadmap: {
+          doneList: [
+            'React 19 + TypeScript + Vite 前端架構與輕奢品牌首頁、服務列表與詳情頁',
+            '五階段線上預約操作流程（選服務 → 選美容師 → 選時段 → 填資料驗證 → 確認）',
+            '初版動態排班時段計算邏輯與 Firebase 專案初始化 / Anonymous Auth 啟用'
+          ],
+          nextList: [
+            'Firebase Realtime Database 安全規則（公開時段與顧客個資分離）與並發防撞鎖定實測',
+            '串接真實班表與會員中心預約紀錄，後續推進店家管理後台與多租戶 SaaS 權限隔離'
+          ]
+        },
+        techStack: ['React 19', 'TypeScript', 'Firebase 12', 'SaaS 架構', '動態排班引擎', 'Built with ChatGPT'],
         githubUrl: 'https://github.com/shejoane7',
         demoUrl: '',
         isPlaceholder: false
@@ -840,8 +987,24 @@
         isPlaceholder: false
       },
       {
+        id: 'creative-personal-brand',
+        title: '短影音內容企劃與跨界個人品牌矩陣',
+        category: 'creative',
+        categoryLabel: '創意企劃',
+        status: '持續經營中',
+        summary: '結合餐飲吧台調酒美學、金融風險科普與全端開發學習筆記，透過短影音腳本企劃與數位名片建立高辨識度的跨領域個人品牌。',
+        highlights: [
+          '獨立完成短影音腳本撰寫、分鏡節奏設計與剪輯，將專業知識轉化為易懂的社群內容。',
+          '整合模組化個人履歷網頁與 QR Code 數位名片，讓面試官與合作夥伴能快速掌握完整實戰脈絡。'
+        ],
+        techStack: ['短影音腳本剪輯', '個人品牌定位', '數位名片系統'],
+        githubUrl: 'https://github.com/shejoane7',
+        demoUrl: '',
+        isPlaceholder: false
+      },
+      {
         id: 'placeholder-slot-01',
-        title: '【預留作品位 01】更多全端與 AI 專案持續更新中',
+        title: '【預留作品位】更多全端與 AI 專案持續更新中',
         category: 'creative',
         categoryLabel: '未來擴充預留位',
         status: 'Coming Soon',
@@ -850,7 +1013,7 @@
           '支援透過上方「+ 新增作品集」按鈕即時新增卡片展示。',
           '亦可直接於程式碼 portfolioData 陣列中擴充永久作品資料。'
         ],
-        techStack: ['AI Agent', 'Full-Stack', 'Short Video', 'Next Project'],
+        techStack: ['AI Agent', 'Full-Stack', 'Next Project'],
         githubUrl: 'https://github.com/shejoane7',
         demoUrl: '',
         isPlaceholder: true
@@ -900,7 +1063,7 @@
         // 一般正式作品卡片
         return `
           <div onclick="openProjectModal('${project.id}')" class="cursor-pointer glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between min-h-[240px] group">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">
                   ${project.categoryLabel}
@@ -911,9 +1074,12 @@
                 </span>
               </div>
 
-              <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-gold-300 transition">
-                ${project.title}
-              </h3>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-gold-300 transition">
+                  ${project.title}
+                </h3>
+                ${project.subtitle ? `<p class="text-xs text-gold-400/90 font-medium mt-1">${project.subtitle}</p>` : ''}
+              </div>
 
               <p class="text-sm text-gray-300 leading-relaxed line-clamp-3">
                 ${project.summary}
@@ -974,6 +1140,7 @@
             ${project.categoryLabel}・${project.status}
           </span>
           <h3 class="text-xl sm:text-2xl font-bold text-white">${project.title}</h3>
+          ${project.subtitle ? `<p class="text-xs sm:text-sm text-gold-400 font-medium">${project.subtitle}</p>` : ''}
         </div>
 
         <p class="text-sm sm:text-base text-gray-300 leading-relaxed bg-obsidian-950/60 p-4 rounded-2xl border border-white/5">
@@ -994,6 +1161,37 @@
             `).join('')}
           </ul>
         </div>
+
+        ${project.roadmap ? `
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-bold text-gold-300 flex items-center gap-2">
+            <i data-lucide="git-branch" class="w-4 h-4"></i>
+            開發里程碑 (已完成 vs. 下一步規劃)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+              <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-2">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> 已完成功能 (Done)
+              </div>
+              ${project.roadmap.doneList ? `
+                <ul class="space-y-1.5 text-xs text-gray-300">
+                  ${project.roadmap.doneList.map(d => `<li class="flex items-start gap-1.5"><span class="text-emerald-400 mt-0.5">•</span><span>${d}</span></li>`).join('')}
+                </ul>
+              ` : `<p class="text-xs text-gray-300 leading-relaxed">${project.roadmap.done}</p>`}
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-950/30 border border-gold-500/30">
+              <div class="text-xs font-bold text-gold-300 flex items-center gap-1.5 mb-2">
+                <i data-lucide="loader" class="w-3.5 h-3.5"></i> 開發中 / 下一步規劃 (Next)
+              </div>
+              ${project.roadmap.nextList ? `
+                <ul class="space-y-1.5 text-xs text-gray-300">
+                  ${project.roadmap.nextList.map(n => `<li class="flex items-start gap-1.5"><span class="text-gold-400 mt-0.5">•</span><span>${n}</span></li>`).join('')}
+                </ul>
+              ` : `<p class="text-xs text-gray-300 leading-relaxed">${project.roadmap.next}</p>`}
+            </div>
+          </div>
+        </div>
+        ` : ''}
 
         <div class="space-y-2">
           <h4 class="text-sm font-bold text-gold-300">使用技術與工具標籤</h4>
@@ -1197,7 +1395,82 @@
       if (window.lucide) {
         lucide.createIcons();
       }
+      initScrollStorytelling();
     });
+
+    /**
+     * =========================================================================
+     * 【滾動敘事與章節進度追蹤系統 initScrollStorytelling】
+     * 1. IntersectionObserver：偵測區塊進入視窗時才平滑淡入並上浮，避免一次全部顯示。
+     * 2. Scroll Progress Bar：即時計算頁面閱讀進度條寬度。
+     * 3. Active Chapter Sync：同步更新頂部導覽列、右側指示點與底部手機膠囊的當前章節。
+     * =========================================================================
+     */
+    function initScrollStorytelling() {
+      // 1. 滾動漸進顯示觀察器 (Reveal Observer)
+      const revealSections = document.querySelectorAll('.reveal-section');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target); // 觸發一次後保持顯示，避免上下滑動閃爍
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0.12, // 區塊進入視窗 12% 時觸發進場
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      revealSections.forEach(sec => revealObserver.observe(sec));
+
+      // 2. 當前閱讀章節偵測器 (Active Chapter Observer)
+      const chapterSections = document.querySelectorAll('[data-chapter-section]');
+      const desktopDots = document.querySelectorAll('.chapter-dot');
+      const mobileDots = document.querySelectorAll('.mobile-dot');
+      const navChapterEl = document.getElementById('nav-current-chapter');
+      const mobileChapterText = document.getElementById('mobile-chapter-text');
+
+      const chapterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('data-chapter-section');
+            const label = entry.target.getAttribute('data-chapter-label');
+            const mobileLabel = entry.target.getAttribute('data-mobile-label');
+
+            if (navChapterEl && label) navChapterEl.textContent = label;
+            if (mobileChapterText && mobileLabel) mobileChapterText.textContent = mobileLabel;
+
+            desktopDots.forEach(dot => {
+              dot.classList.toggle('active', dot.getAttribute('data-chapter') === id);
+            });
+
+            mobileDots.forEach(dot => {
+              const isMatch = dot.getAttribute('data-chapter') === id;
+              dot.classList.toggle('bg-gold-400', isMatch);
+              dot.classList.toggle('w-4', isMatch);
+              dot.classList.toggle('bg-gray-600', !isMatch);
+              dot.classList.toggle('w-2', !isMatch);
+            });
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0.35
+      });
+
+      chapterSections.forEach(sec => chapterObserver.observe(sec));
+
+      // 3. 頂部閱讀進度條更新
+      const progressBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${progress}%`;
+      }, { passive: true });
+    }
   </script>
 </body>
 </html>
